@@ -27,6 +27,44 @@ Our index currently tracks **120,000+ confirmed exposed AI services** across the
 | Computer Vision | ComfyUI, Stable Diffusion WebUI, YOLO endpoints |
 | Conversational AI | Gradio apps, Streamlit, Chainlit, Open WebUI |
 
+## How It Works
+
+```mermaid
+flowchart LR
+    subgraph Internet
+        CT[Certificate<br>Transparency] 
+        DNS[Passive DNS<br>Feeds]
+        BGP[BGP/ASN<br>Announcements]
+        IPv4[Full IPv4<br>Address Space]
+    end
+
+    subgraph Umai Platform
+        direction TB
+        DISC[Discovery<br>Engine] --> QUEUE[(Scan Queue<br>500K+ jobs)]
+        QUEUE --> WORKERS[110 Workers<br>13 Servers]
+        WORKERS --> INSPECT[Deep Inspection<br>140+ Fingerprints]
+        INSPECT --> CLASS[Classification<br>& Confidence]
+        CLASS --> INDEX[(Public Index<br>120K+ Records)]
+        INDEX --> LLM[LLM Verification<br>& FP Detection]
+        LLM --> INDEX
+    end
+
+    CT --> DISC
+    DNS --> DISC
+    BGP --> DISC
+    IPv4 --> DISC
+
+    subgraph Users
+        WEB[Web App<br>umai.entelijan.com]
+        API[REST API]
+        ALERTS[Monitoring<br>& Alerts]
+    end
+
+    INDEX --> WEB
+    INDEX --> API
+    INDEX --> ALERTS
+```
+
 ## Resources
 
 - **[FAQ](faq/)** — Common questions about Umai, our scanning practices, and data policies

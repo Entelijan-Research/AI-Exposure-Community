@@ -25,13 +25,48 @@ This document describes Umai's full pipeline from initial discovery through clas
 
 Umai's pipeline transforms raw internet signals into classified, verified records of exposed AI infrastructure. The pipeline stages are:
 
-```
-Discovery → Port Scan → Deep Inspection → Classification → Publishing Gate → Public Index
-                                                                ↑
-                                                    Verification Rescan ───┘
+```mermaid
+flowchart LR
+    subgraph Discovery
+        A1[CertStream] --> Q
+        A2[Passive DNS Feeds] --> Q
+        A3[ASN Rotation<br>60 ASNs daily] --> Q
+        A4[IPv4 Sweep<br>56K /16 blocks monthly] --> Q
+        A5[Gov/Mil Discovery<br>76 domains, 30min] --> Q
+    end
+
+    Q[(ReconHit<br>242M rows)] --> B[Recon Batcher<br>500K hits/cycle]
+    B --> SJ[(ScanJob Queue<br>global)]
+
+    subgraph Workers["110 Workers (13 servers)"]
+        SJ --> W1[Port Discovery<br>TCP probe]
+        W1 --> W2[Deep Inspection<br>140+ fingerprints]
+    end
+
+    W2 --> C{Confidence?}
+    C -->|AI-exclusive match| H[HIGH ✓]
+    C -->|2+ probe matches| H
+    C -->|1 non-exclusive probe| M[MEDIUM]
+    C -->|Weak signal| P[POSSIBLE ✗]
+
+    H --> PUB[(PublicAgentRecord<br>120K+ published)]
+    M -->|After verification| PUB
+    P -.->|Blocked| X[Never published]
+
+    PUB --> VR[Verification Rescan<br>every 10min]
+    VR --> PUB
+    PUB --> LLM[LLM Classification<br>scan-interpret agent]
+    LLM --> PUB
 ```
 
 Each stage applies progressive filtering. Of millions of initial discovery candidates, only services that survive multi-stage verification reach the public index.
+
+**Scale as of April 2026:**
+- 242M ReconHit rows (71M unscanned backlog)
+- 784,000 scan jobs processed per hour
+- 4.7M ports deep-inspected every 2 hours
+- 120,000+ verified published records
+- 0.016% conversion rate (port → published record)
 
 ---
 
@@ -179,6 +214,30 @@ Services running on generic frameworks that could serve non-AI purposes (e.g., a
 ## Confidence Classification
 
 Every finding is assigned a confidence level based on the strength of evidence:
+
+```mermaid
+flowchart TD
+    MATCH[Fingerprint Matched] --> EXCLUSIVE{AI-Exclusive<br>product?}
+    
+    EXCLUSIVE -->|Yes| EXCLUSIVE_CHECK{Probe returned<br>valid data?}
+    EXCLUSIVE_CHECK -->|Yes, model list etc| HIGH_1[HIGH ✓ Publish]
+    EXCLUSIVE_CHECK -->|Empty/ambiguous| MEDIUM_1[MEDIUM → Verify]
+    
+    EXCLUSIVE -->|No| PROBE_COUNT{How many<br>probes matched?}
+    PROBE_COUNT -->|2+ probes| HIGH_2[HIGH ✓ Publish]
+    PROBE_COUNT -->|1 probe + corroboration| HIGH_3[HIGH ✓ Publish]
+    PROBE_COUNT -->|1 probe only| MEDIUM_2[MEDIUM → Verify]
+    PROBE_COUNT -->|0 probes, heuristic only| POSSIBLE[POSSIBLE ✗ Blocked]
+    
+    HIGH_1 --> PUB[Public Index]
+    HIGH_2 --> PUB
+    HIGH_3 --> PUB
+    MEDIUM_1 --> VERIFY[Verification Rescan]
+    MEDIUM_2 --> VERIFY
+    VERIFY -->|Confirmed alive| PUB
+    VERIFY -->|Failed/stale >7d| DELIST[Delisted]
+    POSSIBLE --> QUEUE[Held for future rescan]
+```
 
 ### Classification Rules
 

@@ -136,6 +136,16 @@ Port 11434 has emerged as the single most significant AI-specific port on the in
 
 ### 3.5 Authentication Posture
 
+```mermaid
+pie title Authentication Posture of 120K+ Exposed AI Services
+    "No Authentication" : 87
+    "API Key" : 6
+    "Basic Auth" : 3
+    "Bearer Token" : 2
+    "OAuth / SSO" : 1
+    "Unknown" : 1
+```
+
 Of our 120,000+ published records:
 
 | Posture | Count | Share |

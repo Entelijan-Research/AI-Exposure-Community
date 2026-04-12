@@ -1,4 +1,4 @@
-# Understanding Your AI Exposure Report
+# Understanding Your Umai Exposure Report
 
 *A guide for organizations that have received an exposure notification from Umai.*
 
