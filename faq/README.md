@@ -4,7 +4,7 @@
 
 ### What is Umai?
 
-Umai is an AI ecosystem intelligence platform built by Entelijan Research. We continuously scan the public internet to discover and classify exposed AI infrastructure — LLM inference endpoints, model registries, vector databases, training clusters, and agent frameworks. Think of it as a specialized search engine for AI/ML services that are unintentionally accessible from the public internet.
+Umai is an AI ecosystem intelligence platform built by Entelijan Research. We continuously scan the public internet to discover and classify exposed AI infrastructure - LLM inference endpoints, model registries, vector databases, training clusters, and agent frameworks. Think of it as a specialized search engine for AI/ML services that are unintentionally accessible from the public internet.
 
 ### How is Umai different from Shodan or Censys?
 
@@ -83,7 +83,7 @@ We apply the same responsible practices to all targets regardless of operator. G
 
 ### What countries do you cover?
 
-Umai scans globally. Our current index includes services in 140+ countries. The top countries by exposure count are the United States, China, Japan, Germany, France, the United Kingdom, Russia, and Iran — reflecting where AI infrastructure is most heavily deployed.
+Umai scans globally. Our current index includes services in 140+ countries. The top countries by exposure count are the United States, China, Japan, Germany, France, the United Kingdom, Russia, and Iran - reflecting where AI infrastructure is most heavily deployed.
 
 ### What data do you store about discovered services?
 
@@ -158,7 +158,7 @@ Our verification rescan runs every 48-72 hours. If your service is no longer pub
 
 ### Can I request scanning for a specific IP or network?
 
-Pro and Enterprise users can submit scan requests for specific targets. Free users cannot direct our scanning — discovery is driven by our automated pipeline.
+Pro and Enterprise users can submit scan requests for specific targets. Free users cannot direct our scanning - discovery is driven by our automated pipeline.
 
 Note that we will only scan targets you are authorized to have scanned (your own infrastructure or infrastructure you have written permission to assess).
 
@@ -191,10 +191,10 @@ We take false positive reports seriously and use them to improve our fingerprint
 
 We understand the concern. Our position:
 
-- The services we index are already publicly reachable — anyone with nmap could find them
+- The services we index are already publicly reachable - anyone with nmap could find them
 - We do not provide exploitation tools or techniques
 - Our public index shows less detail than what an attacker would gather in seconds with curl
-- The value we provide is **defensive awareness** — helping organizations discover exposures they didn't know existed
+- The value we provide is **defensive awareness** - helping organizations discover exposures they didn't know existed
 - This mirrors the established model of Shodan, Censys, and similar platforms
 
 ### Do you notify organizations about critical exposures?

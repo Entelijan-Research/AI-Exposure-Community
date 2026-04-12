@@ -1,4 +1,4 @@
-# State of Exposed AI Infrastructure — April 2026
+# State of Exposed AI Infrastructure - April 2026
 
 **Authors:** Entelijan Research Team  
 **Published:** April 2026  
@@ -92,7 +92,7 @@ The published index has grown approximately 340% since January 2026, driven by t
 
 - **HuggingFace Hub** leads in raw count, reflecting both the platform's dominance in model distribution and the common practice of self-hosting Hub mirrors without access controls.
 - **Ollama** represents the fastest-growing category, having tripled in exposure count since February 2026. Its default binding to `0.0.0.0:11434` with no authentication is the primary contributing factor.
-- **Qdrant** at 7,000+ instances represents a significant data leakage risk — each instance potentially contains embeddings derived from proprietary documents.
+- **Qdrant** at 7,000+ instances represents a significant data leakage risk - each instance potentially contains embeddings derived from proprietary documents.
 
 ### 3.3 Geographic Distribution
 
@@ -111,11 +111,11 @@ The published index has grown approximately 340% since January 2026, driven by t
 
 **Analysis:**
 
-The United States dominates with nearly 20% of all exposures, driven by the concentration of cloud infrastructure (AWS, GCP, Azure) and the large AI developer population. China's 13,000+ exposures are notable given the Great Firewall — these represent services on Chinese cloud providers (Alibaba Cloud, Tencent Cloud) that are internet-facing by design.
+The United States dominates with nearly 20% of all exposures, driven by the concentration of cloud infrastructure (AWS, GCP, Azure) and the large AI developer population. China's 13,000+ exposures are notable given the Great Firewall - these represent services on Chinese cloud providers (Alibaba Cloud, Tencent Cloud) that are internet-facing by design.
 
 Japan's disproportionately high count (6,900+ for a country its size) correlates with the rapid adoption of local LLM tools in Japanese developer communities, particularly Ollama and ComfyUI.
 
-Iran's 1,800+ exposures warrant attention given sanctions regimes — many appear to be research institutions running HuggingFace model mirrors and Ollama instances.
+Iran's 1,800+ exposures warrant attention given sanctions regimes - many appear to be research institutions running HuggingFace model mirrors and Ollama instances.
 
 ### 3.4 Port Distribution
 
@@ -225,7 +225,7 @@ Qdrant, Milvus, and similar vector databases store embeddings derived from sourc
 - Semantic search across private data
 - Deletion or poisoning of vector data
 
-The 7,000+ exposed Qdrant instances are particularly concerning as they commonly store RAG (Retrieval-Augmented Generation) data — embeddings of internal documents, support tickets, codebases, and communications.
+The 7,000+ exposed Qdrant instances are particularly concerning as they commonly store RAG (Retrieval-Augmented Generation) data - embeddings of internal documents, support tickets, codebases, and communications.
 
 #### 4.2.4 Training Infrastructure Compromise
 
@@ -263,23 +263,23 @@ For context, the closest analog is the exposed database problem of the 2010s-202
 
 ### For AI Framework Developers
 
-1. **Default to localhost binding** — require explicit opt-in for network exposure
-2. **Ship with authentication enabled** — even a simple token is better than nothing
-3. **Warn on first remote connection** — detect and alert when first non-localhost request arrives
-4. **Security documentation first** — make deployment security guides prominent, not afterthoughts
+1. **Default to localhost binding** - require explicit opt-in for network exposure
+2. **Ship with authentication enabled** - even a simple token is better than nothing
+3. **Warn on first remote connection** - detect and alert when first non-localhost request arrives
+4. **Security documentation first** - make deployment security guides prominent, not afterthoughts
 
 ### For Deployers
 
-1. **Never expose AI services directly to the internet** — use reverse proxies with authentication
-2. **Audit your cloud VMs** — check for ports 11434, 7860, 6333, 8265 open to 0.0.0.0/0
-3. **Use Umai** — search for your IP ranges and domains to discover exposures you don't know about
-4. **Implement network segmentation** — AI training infrastructure should not be internet-routable
+1. **Never expose AI services directly to the internet** - use reverse proxies with authentication
+2. **Audit your cloud VMs** - check for ports 11434, 7860, 6333, 8265 open to 0.0.0.0/0
+3. **Use Umai** - search for your IP ranges and domains to discover exposures you don't know about
+4. **Implement network segmentation** - AI training infrastructure should not be internet-routable
 
 ### For Cloud Providers
 
-1. **Default security groups should block AI ports** — add 11434, 7860, 6333 to default deny lists
-2. **Marketplace images should be hardened** — GPU instance images with pre-installed AI tools should include auth
-3. **Alerting on known-bad configurations** — warn customers when AI-associated ports are opened to 0.0.0.0/0
+1. **Default security groups should block AI ports** - add 11434, 7860, 6333 to default deny lists
+2. **Marketplace images should be hardened** - GPU instance images with pre-installed AI tools should include auth
+3. **Alerting on known-bad configurations** - warn customers when AI-associated ports are opened to 0.0.0.0/0
 
 ---
 
@@ -304,4 +304,4 @@ Our full scanning methodology is documented at [methodology/scanning-and-classif
 ---
 
 *For questions about this research, contact research@entelijan.com.*  
-*Cite as: Entelijan Research, "State of Exposed AI Infrastructure — April 2026," Umai Technical Report, April 2026.*
+*Cite as: Entelijan Research, "State of Exposed AI Infrastructure - April 2026," Umai Technical Report, April 2026.*

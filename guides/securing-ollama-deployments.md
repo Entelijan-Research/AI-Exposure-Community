@@ -12,7 +12,7 @@ Ollama is the most commonly exposed AI service on the public internet. As of Apr
 
 ## The Problem: Ollama's Default Configuration
 
-By default, Ollama binds to `0.0.0.0:11434` — listening on all network interfaces with no authentication. This is a deliberate design choice for local development convenience, but it means that **any Ollama instance running on a cloud VM is immediately accessible to the entire internet**.
+By default, Ollama binds to `0.0.0.0:11434` - listening on all network interfaces with no authentication. This is a deliberate design choice for local development convenience, but it means that **any Ollama instance running on a cloud VM is immediately accessible to the entire internet**.
 
 There is no built-in authentication mechanism in Ollama. The API is fully open by design.
 
@@ -49,7 +49,7 @@ curl http://TARGET:11434/api/generate -d '{
 }'
 ```
 
-Your GPU cycles are consumed. The attacker gets free inference for any purpose — malware generation, social engineering content, CSAM, or simply running production workloads at your expense.
+Your GPU cycles are consumed. The attacker gets free inference for any purpose - malware generation, social engineering content, CSAM, or simply running production workloads at your expense.
 
 ### 2. Download Your Models (IP Theft)
 
@@ -61,7 +61,7 @@ curl http://TARGET:11434/api/tags
 curl http://TARGET:11434/api/show -d '{"name": "your-fine-tuned-model:latest"}'
 ```
 
-If you've loaded fine-tuned models containing proprietary knowledge, an attacker can exfiltrate them entirely. Months of training compute and proprietary data — gone in minutes.
+If you've loaded fine-tuned models containing proprietary knowledge, an attacker can exfiltrate them entirely. Months of training compute and proprietary data - gone in minutes.
 
 ### 3. Push Malicious Models
 

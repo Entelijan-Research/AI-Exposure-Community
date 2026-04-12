@@ -89,7 +89,7 @@ Whether the service uses encrypted transport:
 
 | Value | Meaning |
 |-------|---------|
-| **NONE** | Plain HTTP only — traffic is unencrypted |
+| **NONE** | Plain HTTP only - traffic is unencrypted |
 | **PRESENT** | HTTPS available (valid or self-signed certificate) |
 | **INVALID** | TLS present but certificate is expired, wrong hostname, or otherwise invalid |
 
@@ -97,16 +97,16 @@ Whether the service uses encrypted transport:
 
 ## Recommended Actions by Risk Band
 
-### CRITICAL — Immediate Response
+### CRITICAL - Immediate Response
 
 1. **Block access NOW**: Add a firewall rule or security group change to deny all inbound traffic to the affected port within minutes of reading this report
 2. **Assume compromise**: If the service has been exposed for more than 24 hours, assume an attacker has already accessed it
 3. **Audit logs**: Check application and access logs for unauthorized activity
 4. **Assess data impact**: Determine what data was accessible (models, embeddings, inference context)
 5. **Incident response**: Engage your security team for full incident investigation
-6. **Secure and redeploy**: Do not simply add auth to the existing instance — rebuild from a known-good state
+6. **Secure and redeploy**: Do not simply add auth to the existing instance - rebuild from a known-good state
 
-### HIGH — Urgent Action
+### HIGH - Urgent Action
 
 1. **Restrict access**: Implement authentication or network-level access controls within 24 hours
 2. **Audit for abuse**: Review logs for unfamiliar requests or data access patterns
@@ -114,14 +114,14 @@ Whether the service uses encrypted transport:
 4. **Harden**: Follow the product-specific hardening guide (see our [Guides](../guides/) section)
 5. **Monitor**: Set up alerts for future exposure
 
-### MEDIUM — Planned Remediation
+### MEDIUM - Planned Remediation
 
 1. **Verify the finding**: Confirm the service is yours and assess whether the exposure is intentional
 2. **Plan remediation**: Schedule access control implementation in your next sprint
 3. **Assess risk**: Determine if any sensitive data is accessible through the exposed endpoints
 4. **Implement controls**: Add authentication, restrict to VPN/internal network, or decommission if unused
 
-### LOW — Maintenance
+### LOW - Maintenance
 
 1. **Acknowledge**: Confirm you're aware of the exposure
 2. **Assess intent**: Determine if this is intentionally public (some services are meant to be open)
@@ -240,13 +240,13 @@ Some AI services are meant to be public (demo endpoints, open research models). 
 
 ### "How long has this been exposed?"
 
-Check the `First Seen` field in your report. This is when OUR scanner first detected it — the actual exposure may have started earlier (before our scanner reached that IP in its rotation).
+Check the `First Seen` field in your report. This is when OUR scanner first detected it - the actual exposure may have started earlier (before our scanner reached that IP in its rotation).
 
 ### "Could someone have already exploited this?"
 
 If `authPosture` is NONE and `First Seen` is more than a few days ago: **assume yes**. The internet is continuously scanned by malicious actors. An unauthenticated AI service is typically discovered and probed within hours of being exposed.
 
-### "We use a VPN — how is this exposed?"
+### "We use a VPN - how is this exposed?"
 
 Common causes:
 - The cloud VM has a public IP in addition to the VPN interface
