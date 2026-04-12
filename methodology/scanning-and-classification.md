@@ -28,45 +28,30 @@ Umai's pipeline transforms raw internet signals into classified, verified record
 ```mermaid
 flowchart LR
     subgraph Discovery
-        A1[CertStream] --> Q
+        A1[CertStream] --> Q[Candidate Queue]
         A2[Passive DNS Feeds] --> Q
-        A3[ASN Rotation<br>60 ASNs daily] --> Q
-        A4[IPv4 Sweep<br>56K /16 blocks monthly] --> Q
-        A5[Gov/Mil Discovery<br>76 domains, 30min] --> Q
+        A3[ASN Rotation] --> Q
+        A4[IPv4 Sweep] --> Q
     end
 
-    Q[(ReconHit<br>242M rows)] --> B[Recon Batcher<br>500K hits/cycle]
-    B --> SJ[(ScanJob Queue<br>global)]
+    Q --> W[Distributed<br>Worker Fleet]
+    W --> DI[Deep Inspection<br>140+ fingerprints]
 
-    subgraph Workers["110 Workers (13 servers)"]
-        SJ --> W1[Port Discovery<br>TCP probe]
-        W1 --> W2[Deep Inspection<br>140+ fingerprints]
-    end
-
-    W2 --> C{Confidence?}
+    DI --> C{Confidence?}
     C -->|AI-exclusive match| H[HIGH ✓]
     C -->|2+ probe matches| H
     C -->|1 non-exclusive probe| M[MEDIUM]
     C -->|Weak signal| P[POSSIBLE ✗]
 
-    H --> PUB[(PublicAgentRecord<br>120K+ published)]
+    H --> PUB[(Public Index)]
     M -->|After verification| PUB
-    P -.->|Blocked| X[Never published]
+    P -.->|Blocked| X[Not published]
 
-    PUB --> VR[Verification Rescan<br>every 10min]
+    PUB --> VR[Verification<br>Rescan]
     VR --> PUB
-    PUB --> LLM[LLM Classification<br>scan-interpret agent]
-    LLM --> PUB
 ```
 
 Each stage applies progressive filtering. Of millions of initial discovery candidates, only services that survive multi-stage verification reach the public index.
-
-**Scale as of April 2026:**
-- 242M ReconHit rows (71M unscanned backlog)
-- 784,000 scan jobs processed per hour
-- 4.7M ports deep-inspected every 2 hours
-- 120,000+ verified published records
-- 0.016% conversion rate (port → published record)
 
 ---
 
@@ -98,7 +83,7 @@ A background full-IPv4 sweep runs continuously at regulated packet rates, coveri
 
 ### Methodology
 
-We use masscan at 50,000 packets per second for initial port discovery across 49 ports selected for their association with AI/ML services:
+We perform high-speed port discovery across 49 ports selected for their association with AI/ML services:
 
 **AI-Specific Default Ports:**
 | Port | Common Service |
@@ -323,7 +308,7 @@ For ambiguous cases where automated fingerprinting produces uncertain results, w
 ### Rate Limiting
 
 - **Per-host**: Maximum 6 concurrent connections, 200ms between requests
-- **Global**: 50,000 packets/second cap on port discovery
+- **Global**: Conservative rate-limiting on port discovery
 - **Backoff**: Exponential backoff on timeouts and connection refusals
 - **Batch sizing**: Deep inspection batches are sized to prevent thundering herd effects
 

@@ -29,41 +29,14 @@ Our index currently tracks **120,000+ confirmed exposed AI services** across the
 
 ## How It Works
 
-```mermaid
-flowchart LR
-    subgraph Internet
-        CT[Certificate<br>Transparency] 
-        DNS[Passive DNS<br>Feeds]
-        BGP[BGP/ASN<br>Announcements]
-        IPv4[Full IPv4<br>Address Space]
-    end
+Umai operates a continuous discovery and classification pipeline across the public internet:
 
-    subgraph Umai Platform
-        direction TB
-        DISC[Discovery<br>Engine] --> QUEUE[(Scan Queue<br>500K+ jobs)]
-        QUEUE --> WORKERS[110 Workers<br>13 Servers]
-        WORKERS --> INSPECT[Deep Inspection<br>140+ Fingerprints]
-        INSPECT --> CLASS[Classification<br>& Confidence]
-        CLASS --> INDEX[(Public Index<br>120K+ Records)]
-        INDEX --> LLM[LLM Verification<br>& FP Detection]
-        LLM --> INDEX
-    end
+1. **Discover** — Multiple signal sources identify potential AI endpoints in real-time
+2. **Probe** — Targeted inspection confirms whether a service is genuinely AI-related using 140+ purpose-built detection signatures
+3. **Classify** — Multi-stage confidence scoring ensures only verified exposures reach the public index
+4. **Monitor** — Published records are continuously re-verified for freshness and accuracy
 
-    CT --> DISC
-    DNS --> DISC
-    BGP --> DISC
-    IPv4 --> DISC
-
-    subgraph Users
-        WEB[Web App<br>umai.entelijan.com]
-        API[REST API]
-        ALERTS[Monitoring<br>& Alerts]
-    end
-
-    INDEX --> WEB
-    INDEX --> API
-    INDEX --> ALERTS
-```
+For full technical details, see our [Methodology](methodology/) documentation.
 
 ## Resources
 
