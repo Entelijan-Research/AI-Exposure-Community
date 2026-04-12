@@ -1,40 +1,72 @@
-# AI Exposure — Community Resources
+# Umai
 
-Educational resources, research, and guides from [Entelijan](https://entelijan.com) on AI infrastructure exposure and security.
+**AI Ecosystem Intelligence by [Entelijan Research](https://entelijan.com)**
 
-## About AI Exposure
+Umai continuously scans the public internet for exposed AI infrastructure, services, and artifacts. We index unauthenticated LLM endpoints, exposed model registries, leaking vector databases, and misconfigured ML pipelines — giving defenders visibility into the AI attack surface before adversaries exploit it.
 
-AI Exposure is an external attack surface management platform that continuously monitors the public internet for exposed AI/ML infrastructure — inference APIs, model endpoints, agent orchestrators, GPU clusters, and more. We help organizations discover and remediate unintended AI exposure before it becomes a security incident.
+**Web App**: [umai.entelijan.com](https://umai.entelijan.com)
+
+---
+
+## About
+
+Umai is a purpose-built reconnaissance and intelligence platform for the AI/ML ecosystem. While general-purpose internet scanners catalog HTTP services broadly, Umai applies deep domain knowledge — 140+ fingerprints tuned specifically for AI frameworks, model serving platforms, vector databases, training infrastructure, and agent toolchains.
+
+Our index currently tracks **120,000+ confirmed exposed AI services** across the public IPv4 space, with continuous discovery adding thousands of new records weekly.
+
+## What We Track
+
+| Category | Examples |
+|----------|----------|
+| LLM Inference Engines | Ollama, vLLM, TGI, llama.cpp, LocalAI |
+| Model Registries & Hubs | HuggingFace Hub, MLflow, Weights & Biases |
+| Vector Databases | Qdrant, Milvus, Weaviate, ChromaDB, Pinecone self-hosted |
+| AI Orchestration | Ray, Kubeflow, Airflow ML pipelines |
+| Agent Frameworks | LangChain Serve, AutoGPT, CrewAI |
+| Training Platforms | Jupyter with GPU, NVIDIA RAPIDS, DeepSpeed |
+| Computer Vision | ComfyUI, Stable Diffusion WebUI, YOLO endpoints |
+| Conversational AI | Gradio apps, Streamlit, Chainlit, Open WebUI |
 
 ## Resources
 
-- **[Guides](guides/)** — Practical guides for securing AI infrastructure
-- **[Research](research/)** — Published research findings and threat landscape analysis
-- **[Methodology](methodology/)** — How our scanning and classification works
-- **[Advisories](advisories/)** — AI infrastructure security advisories (AIE-series)
-- **[Whitepapers](whitepapers/)** — In-depth technical papers on AI security topics
-- **[FAQ](faq/)** — Frequently asked questions about AI Exposure
+- **[FAQ](faq/)** — Common questions about Umai, our scanning practices, and data policies
+- **[Methodology](methodology/)** — Technical documentation on our scanning and classification pipeline
+- **[Research](research/)** — Published research on the state of exposed AI infrastructure
+- **[Guides](guides/)** — Practical security guides for common AI deployments
+- **[Advisories](advisories/)** — Security advisories for critical exposure patterns
+- **[Whitepapers](whitepapers/)** — In-depth analysis papers
 
-## Our Scanning Practices
+## Contributing
 
-AI Exposure conducts responsible internet measurement research:
+We welcome contributions from the security research community:
 
-- **GET requests only** — we never send POST, PUT, DELETE, or attempt authentication
-- **No exploitation** — we do not test vulnerabilities, brute-force credentials, or access non-public endpoints
-- **Rate-limited** — all scanning is bandwidth-limited to minimize network impact
-- **Standard discovery ports only** — we probe known AI service ports (e.g., 11434/Ollama, 7860/Gradio)
-- **RFC 6890 compliant** — private, reserved, multicast, and DoD ranges are excluded
+- **Fingerprint submissions**: Know an AI service we're not detecting? Open an issue with detection criteria (ports, HTTP response patterns, headers).
+- **False positive reports**: If you believe a record in our index is incorrectly classified, open an issue with the IP/port and evidence.
+- **Research collaboration**: We provide data access to qualified researchers studying AI infrastructure security. Contact research@entelijan.com.
+- **Guide contributions**: Security guides for AI frameworks are welcome via pull request.
 
-## Opt Out
+## Responsible Disclosure
 
-To exclude your IP range from future scans, visit [aiexposure.entelijan.com/opt-out](https://aiexposure.entelijan.com/opt-out) or email [research@entelijan.com](mailto:research@entelijan.com).
+If you discover a critical exposure through Umai's data — for example, a government LLM endpoint leaking classified context, or a healthcare AI system exposing patient data — please follow responsible disclosure:
 
-## Contact
+1. **Do not access, exfiltrate, or modify** any data beyond what is necessary to confirm the exposure.
+2. **Report to the asset owner first** using standard coordinated disclosure timelines (90 days).
+3. **Notify us** at disclosure@entelijan.com so we can flag the record appropriately.
 
-- **Website**: [aiexposure.entelijan.com](https://aiexposure.entelijan.com)
-- **Email**: [research@entelijan.com](mailto:research@entelijan.com)
-- **Corporate**: [entelijan.com](https://entelijan.com)
+For takedown requests or opt-out from our index, see the [FAQ](faq/).
+
+## Opt-Out
+
+Organizations can request removal of their assets from Umai's public index:
+
+- Email optout@entelijan.com with the IP addresses or CIDR ranges
+- We process removal requests within 48 hours
+- Removed ranges are added to our permanent exclusion list
 
 ## License
 
-Content in this repository is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) unless otherwise noted.
+Content in this repository is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt the material with attribution.
+
+---
+
+*Umai is a product of Entelijan Research. For enterprise inquiries, contact sales@entelijan.com.*
