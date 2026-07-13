@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="umai-logo.png" alt="UMAI" width="220">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="umai-logo-white.png">
+    <img src="umai-logo.png" alt="UMAI" width="220">
+  </picture>
 </p>
 
 **External AI Surface Intelligence by [Entelijan](https://entelijan.com)**
@@ -18,7 +21,7 @@ Where broad internet scanners catalog services generically, UMAI brings deep dom
 
 ## What We Collect and Discover
 
-UMAI maintains two core data sets.
+UMAI maintains two core data sets. The categories below are representative, not an exhaustive list of everything we collect and discover.
 
 ### Public Index
 A searchable index of internet-wide AI data:
